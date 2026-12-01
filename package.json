@@ -1,0 +1,31 @@
+{
+  "name": "socketproof",
+  "version": "0.2.0",
+  "description": "Your WebSocket layer has zero tests. Fix that. Records real WS sessions into replayable traces, infers per-event payload contracts, asserts live servers, chaos-replays disconnects/dupes/reorder/slow/flood and runs scripted scenarios — CLI + web UI with full parity.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "socketproof": "bin/socketproof.mjs"
+  },
+  "scripts": {
+    "cli": "tsx src/cli/index.ts",
+    "dev": "tsx watch src/server/index.ts",
+    "demo": "tsx src/cli/index.ts demo",
+    "typecheck": "bunx tsc --noEmit"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.2",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,5 @@
+# Runtime traces / recorded sessions from demo & UI
+/data/
+node_modules/
+*.log
+.DS_Store

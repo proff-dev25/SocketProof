@@ -1,0 +1,12 @@
+{
+  "name": "echo-join",
+  "description": "Smoke scenario: join is answered with joined, a message is echoed back to the sender.",
+  "steps": [
+    { "do": "connect" },
+    { "do": "send", "event": "join", "data": { "room": "smoke", "user": "u9" } },
+    { "do": "expect", "event": "joined", "withinMs": 2000 },
+    { "do": "send", "event": "message", "data": { "room": "smoke", "user": "u9", "text": "hello" } },
+    { "do": "expect", "event": "message", "withinMs": 2000 },
+    { "do": "disconnect" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "reconnect-backlog",
+  "description": "A reconnecting client must receive EVERY message it missed while offline. assertNoGaps flags a seq gap or a missing first backlog message — which is exactly the planted backlog window bug in the bundled fixture.",
+  "steps": [
+    { "do": "connect" },
+    { "do": "send", "event": "join", "data": { "room": "lobby", "user": "u1" } },
+    { "do": "expect", "event": "joined", "withinMs": 2000 },
+    { "do": "send", "event": "message", "data": { "room": "lobby", "user": "u1", "text": "m1" } },
+    { "do": "disconnect" },
+    { "do": "send", "event": "message", "data": { "room": "lobby", "user": "u1", "text": "m2-offline" } },
+    { "do": "reconnect" },
+    { "do": "send", "event": "join", "data": { "room": "lobby", "user": "u1", "since": 0 } },
+    { "do": "expect", "event": "backlog", "withinMs": 2000 },
+    { "do": "assertNoGaps", "field": "data.messages.seq" }
+  ]
+}
